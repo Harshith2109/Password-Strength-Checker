@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassShield | Advanced Password Strength Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>Pass<span>Shield</span></h1>
+            <p>Check your password security with entropy-based analysis.</p>
+        </header>
+
+        <section class="glass-card main-card">
+            <div class="input-group">
+                <input type="password" id="passwordInput" placeholder="Enter your password..." autocomplete="off">
+                <button id="toggleVisibility" title="Toggle Visibility">
+                    <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+            </div>
+
+            <div id="resultContainer" class="hidden">
+                <div class="strength-meter">
+                    <div class="meter-bar">
+                        <div id="meterFill" class="meter-fill"></div>
+                    </div>
+                    <div class="strength-label">
+                        <span id="strengthText">Very Weak</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-title">Entropy</span>
+                        <span id="entropyValue" class="stat-value">0.00</span>
+                        <span class="stat-unit">bits</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">Complexity</span>
+                        <span id="complexityLevel" class="stat-value">Low</span>
+                    </div>
+                </div>
+
+                <div id="suggestionCard" class="stat-card suggestion-card hidden">
+                    <span class="stat-title">Suggested Strong Password</span>
+                    <div class="suggestion-wrapper">
+                        <code id="suggestedPassword"></code>
+                        <button id="copyPassword" title="Copy to Clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="suggestions-box">
+
+                    <h3>Improvement Tips</h3>
+                    <ul id="suggestionsList">
+                        <!-- Suggestions will be populated here -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 PassShield. Secure & Private.</p>
+        </footer>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
